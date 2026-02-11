@@ -1,0 +1,31 @@
+[project]
+name = "email-agent"
+version = "0.1.0"
+description = "LLM-powered email daemon for remote server administration"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.0.0",
+    "pyyaml>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "aiosmtpd>=1.4.0",
+    "dnspython>=2.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+email-agent = "email_agent.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["email_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

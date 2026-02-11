@@ -1,0 +1,36 @@
+[Unit]
+Description=Email Agent - LLM-powered email command daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Update these to match your system:
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/path/to/email-agent
+ExecStart=/path/to/email-agent/.venv/bin/python -m email_agent
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=email-agent
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/path/to/email-agent/logs
+ProtectHome=read-only
+PrivateTmp=yes
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/path/to/email-agent/config/credentials.env
+
+# SMTP listener: redirect port 25 -> 2525 (run once):
+#   sudo iptables -t nat -A PREROUTING -p tcp --dport 25 -j REDIRECT --to-port 2525
+# Make persistent with iptables-persistent:
+#   sudo apt install iptables-persistent && sudo netfilter-persistent save
+
+[Install]
+WantedBy=multi-user.target
